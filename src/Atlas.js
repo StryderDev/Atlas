@@ -3,14 +3,14 @@ const dbConnection = require('./database.js');
 const { DateTime } = require('luxon');
 const { checkEntryPlural } = require('./utils.js');
 const { Client, Options, GatewayIntentBits } = require('discord.js');
-const { Guilds, GuildMembers, GuildMessages, GuildPresences, MessageContent } = GatewayIntentBits;
+const { Guilds } = GatewayIntentBits;
 
 Bun.env.TZ = 'America/Chicago';
 
 const { loadEvents } = require('./loadEvents.js');
 
 const client = new Client({
-	intents: [Guilds, GuildMembers, GuildMessages, GuildPresences, MessageContent],
+	intents: [Guilds],
 	// makeCache: Options.cacheWithLimits({
 	// 	MessageManager: 100,
 	// 	PresenceManager: 0,
